@@ -1,58 +1,74 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Usrexo Legal &amp; Policies</title>
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-  <header>
-    <div class="container brand">
-      <a href="/">Usrexo<span>.</span></a>
-      <nav class="nav-links">
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/refund-policy">Refunds</a>
-        <a href="/delete-account">Delete Account</a>
-        <a href="/contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Usrexo — Rent, Share &amp; Earn | Peer-to-Peer Rental Marketplace</title>
+    <meta
+      name="description"
+      content="Rent verified cameras, laptops, power tools, camping gear, and home essentials from people near you — or earn by listing unused items. OTP-protected handovers and refundable security deposits."
+    />
+    <meta
+      name="keywords"
+      content="Usrexo, peer to peer rental India, rent camera, rent laptop, rent power tools, rent camping gear, share and earn"
+    />
+    <meta name="theme-color" content="#102A43" />
+    <meta name="robots" content="index, follow" />
 
-  <main class="container">
-    <div class="card">
-      <h1>Usrexo Legal &amp; Support Center</h1>
-      <p class="meta">Rent • Share • Earn — Operated by Appixo Tech • Last updated: December 25, 2026</p>
-      <p>Find all official policies, platform rules, privacy disclosures, and account deletion guidance for the Usrexo peer-to-peer rental marketplace.</p>
+    <!-- Open Graph / WhatsApp / Social preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Usrexo" />
+    <meta property="og:title" content="Usrexo — Access what you need. Earn from what you own." />
+    <meta
+      property="og:description"
+      content="India's trusted peer-to-peer rental marketplace. Safe 4-digit OTP handovers, refundable deposits, and direct UPI payouts. Download for Android & iOS."
+    />
+    <meta property="og:image" content="/images/banner-hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Usrexo — Rent • Share • Earn" />
+    <meta
+      name="twitter:description"
+      content="Rent cameras, laptops, tools & outdoor gear nearby or earn 90% listing yours free."
+    />
+    <meta name="twitter:image" content="/images/banner-hero.jpg" />
 
-      <div class="grid">
-        <a class="tile" href="/privacy">
-          <strong>Privacy Policy</strong>
-          <span>How we collect, use, protect, and delete your personal data.</span>
-        </a>
-        <a class="tile" href="/terms">
-          <strong>Terms &amp; Conditions</strong>
-          <span>Platform rules for renters, owners, listings, and bookings.</span>
-        </a>
-        <a class="tile" href="/refund-policy">
-          <strong>Cancellation &amp; Refund Policy</strong>
-          <span>Cancellation windows, refund timelines, and security deposit rules.</span>
-        </a>
-        <a class="tile" href="/delete-account">
-          <strong>Account Deletion</strong>
-          <span>How to permanently delete your Usrexo account and personal data.</span>
-        </a>
-        <a class="tile" href="/contact">
-          <strong>Contact &amp; Grievance Officer</strong>
-          <span>Reach our support desk for bookings, payments, or policy queries.</span>
-        </a>
-      </div>
-    </div>
-  </main>
+    <link rel="icon" type="image/png" href="/images/usrexo-mark.png" />
+    <link rel="apple-touch-icon" href="/images/usrexo-mark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <footer>
-    © 2026 Usrexo (Appixo Tech). Need help? <a href="mailto:appixotech@gmail.com">appixotech@gmail.com</a> • +91 8092107854
-  </footer>
-</body>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Usrexo",
+        "legalName": "Appixo Tech",
+        "email": "hello@appixotech.com",
+        "telephone": "+91-8092107854",
+        "description": "Peer-to-peer rental and sharing marketplace in India with OTP-protected handovers and refundable security deposits."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Usrexo",
+        "operatingSystem": "Android, iOS",
+        "applicationCategory": "ShoppingApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-ivory text-navy antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
