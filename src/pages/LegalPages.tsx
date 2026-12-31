@@ -14,6 +14,7 @@ import type { WebSettings } from '../data/fallback';
 
 interface LegalPageProps {
   pathname: string;
+  embed?: boolean;
   settings: WebSettings;
   navigate: (to: string) => void;
   onToast: (msg: string) => void;
@@ -28,7 +29,7 @@ const LEGAL_NAV = [
   { to: '/contact', label: 'Contact & Grievance', icon: Mail },
 ];
 
-export const LegalPage: React.FC<LegalPageProps> = ({ pathname, settings, navigate, onToast }) => {
+export const LegalPage: React.FC<LegalPageProps> = ({ pathname, embed = false, settings, navigate, onToast }) => {
   const copyValue = async (value: string, label: string) => {
     try {
       await navigator.clipboard.writeText(value);
@@ -40,13 +41,14 @@ export const LegalPage: React.FC<LegalPageProps> = ({ pathname, settings, naviga
   const linkClick = (e: React.MouseEvent<HTMLAnchorElement>, to: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    navigate(to);
+    navigate(embed ? `${to}${to.includes('?') ? '&' : '?'}embed=1` : to);
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Sidebar Navigation (Airbnb / Stripe style) */}
+    <div className={embed ? 'px-4 sm:px-6 py-4 max-w-3xl mx-auto' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14'}>
+      <div className={embed ? '' : 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start'}>
+        {/* Sidebar Navigation (hidden inside Mobile App WebView ?embed=1) */}
+        {!embed && (
         <aside className="lg:col-span-3 lg:sticky lg:top-24 bg-white rounded-2xl border border-ivory-border p-3 shadow-card space-y-1">
           <div className="px-3 pt-2 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-navy/45">
             Trust &amp; Legal Center
@@ -71,9 +73,10 @@ export const LegalPage: React.FC<LegalPageProps> = ({ pathname, settings, naviga
             );
           })}
         </aside>
+        )}
 
         {/* Main Legal Document Card */}
-        <div className="lg:col-span-9">
+        <div className={embed ? '' : 'lg:col-span-9'}>
           {pathname === '/legal' && (
             <div className="space-y-6">
               <div>

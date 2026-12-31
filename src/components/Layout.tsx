@@ -5,6 +5,7 @@ import type { WebSettings } from '../data/fallback';
 
 interface LayoutProps {
   pathname: string;
+  embed?: boolean;
   navigate: (to: string) => void;
   settings: WebSettings;
   onDownload: (platform?: 'android' | 'ios', title?: string) => void;
@@ -25,6 +26,7 @@ const NAV_ITEMS = [
 
 export const Layout: React.FC<LayoutProps> = ({
   pathname,
+  embed = false,
   navigate,
   settings,
   onDownload,
@@ -43,6 +45,19 @@ export const Layout: React.FC<LayoutProps> = ({
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  if (embed) {
+    return (
+      <div className="bg-white text-navy min-h-screen">
+        <main>{children}</main>
+        {toastMsg && (
+          <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-elevated">
+            {toastMsg}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   const linkClick = (e: React.MouseEvent<HTMLAnchorElement>, to: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;

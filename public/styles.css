@@ -101,6 +101,28 @@ main {
   box-shadow: 0 8px 28px -10px rgba(16, 42, 67, 0.1), 0 2px 6px rgba(16, 42, 67, 0.04);
 }
 
+/* Distraction-free in-app WebView mode (?embed=1) */
+html.embed body {
+  background: var(--white);
+}
+html.embed header,
+html.embed footer {
+  display: none !important;
+}
+html.embed main {
+  padding: 8px 0 28px;
+}
+html.embed .container {
+  max-width: 100%;
+  padding: 0 12px;
+}
+html.embed .card {
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 16px 6px 24px;
+}
+
 h1 {
   margin: 0 0 6px;
   color: var(--navy);

@@ -102,6 +102,8 @@ export default function App() {
     setModalOpen(true);
   };
 
+  const isEmbed = new URLSearchParams(route.search).get('embed') === '1';
+
   const renderPage = () => {
     if (route.pathname === '/') {
       return (
@@ -147,6 +149,7 @@ export default function App() {
       return (
         <LegalPage
           pathname={route.pathname}
+          embed={isEmbed}
           settings={settings}
           navigate={navigate}
           onToast={showToast}
@@ -159,6 +162,7 @@ export default function App() {
   return (
     <Layout
       pathname={route.pathname}
+      embed={isEmbed}
       navigate={navigate}
       settings={settings}
       onDownload={handleDownload}
